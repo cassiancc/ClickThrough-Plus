@@ -30,7 +30,8 @@ public class ClickThrough
     // A key mapping with keyboard as the default
     public static final KeyMapping onoff = new KeyMapping(
             "key.clickthrough.toggle", // The translation key of the name shown in the Controls screen
-            InputConstants.Type.KEYSYM, // This key mapping is for Keyboards by default
+            //~ if >26.2 'KEYSYM'->'KEYBOARD'
+            InputConstants.Type.KEYBOARD, // This key mapping is for Keyboards by default
             InputConstants.KEY_F9, // The default keycode
             CATEGORY
     );

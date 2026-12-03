@@ -57,17 +57,6 @@ public class ModHelpers {
         }
     }
 
-    public static String getSignRowText(SignBlockEntity sign, int row) {
-        StringBuilder builder =  new StringBuilder();
-        return sign
-            //? if >1.20 {
-            .getFrontText().getMessage(row, true)
-            //?} else {
-            /*.getTextOnRow(row, true)
-             *///?}
-            .getString();
-    }
-
     public static boolean isTaggedAsContainer(BlockState state) {
         var stack = state.getBlock().asItem().getDefaultInstance();
         //? if fabric {
