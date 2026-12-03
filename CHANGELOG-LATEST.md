@@ -1,2 +1,3 @@
-### Added
-- Re-added support for clicking through Fast Item Frames.
+### Changed
+- Now depends on Asphodel API.
+- Configs now have proper `DisplayName` annotations.

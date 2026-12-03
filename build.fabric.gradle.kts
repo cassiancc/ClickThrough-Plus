@@ -93,6 +93,13 @@ repositories {
             includeGroupAndSubgroups("fuzs")
         }
     }
+    maven {
+        name = "Cassian's Maven"
+        url = uri("https://maven.cassian.cc")
+        content {
+            includeGroupAndSubgroups("cc.cassian")
+        }
+    }
 }
 
 dependencies {
@@ -101,10 +108,6 @@ dependencies {
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-    compileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth")}")
     compileOnly("maven.modrinth:fast-item-frames:26.1.0-fabric")
     if (hasProperty("deps.puzzles_lib")) {
         compileOnly("maven.modrinth:puzzles-lib:${property("deps.puzzles_lib")}")
@@ -114,6 +117,9 @@ dependencies {
     }
     if (hasProperty("deps.forge_config_api_port")) {
         localRuntime("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${property("deps.forge_config_api_port")}")
+    }
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
     }
 
 }

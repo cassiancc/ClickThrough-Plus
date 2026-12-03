@@ -1,5 +1,7 @@
 package cc.cassian.clickthrough;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.client.events.ClientEventDispatcher;
 import cc.cassian.clickthrough.config.ModConfig;
 import cc.cassian.clickthrough.helpers.ModHelpers;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -17,12 +19,14 @@ public class ClickThrough
 {
     static public final String MOD_ID = "clickthrough";
     static public final String MOD_NAME = "ClickThrough";
+    public static final ClientEventDispatcher EVENTS = new ClientEventDispatcher(MOD_ID);
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
     public static final ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", ClickThrough.MOD_ID, ModConfig.class);
-    public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("clickthrough", "keybinds")); // The category translation key used to categorize in the Controls screen
+    public static final KeyMapping.Category CATEGORY = EVENTS.registerKeyMappingCategory(Identifier.fromNamespaceAndPath("clickthrough", "keybinds"));
+
 
     public static void init() {
-
+        EVENTS.registerKeyMapping(onoff);
     }
 
     static public boolean isDyeOnSign = false;

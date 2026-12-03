@@ -39,6 +39,14 @@ repositories {
         }
     }
     maven {
+        name = "Xander Maven"
+        url = uri("https://maven.isxander.dev/releases")
+        content {
+            includeGroupAndSubgroups("dev.isxander")
+            includeGroupAndSubgroups("org.quiltmc.parsers")
+        }
+    }
+    maven {
         name = "Terraformers (Mod Menu)"
         url = uri("https://maven.terraformersmc.com/releases/")
         content {
@@ -64,6 +72,13 @@ repositories {
         url = uri("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
         content {
             includeGroupAndSubgroups("fuzs")
+        }
+    }
+    maven {
+        name = "Cassian's Maven"
+        url = uri("https://maven.cassian.cc")
+        content {
+            includeGroupAndSubgroups("cc.cassian")
         }
     }
 }
@@ -114,9 +129,8 @@ tasks {
 }
 
 dependencies {
-
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
+    interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
 
     // Cloth Config
     if (hasProperty("deps.cloth_version")) {

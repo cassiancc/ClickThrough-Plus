@@ -1,22 +1,11 @@
 package cc.cassian.clickthrough.helpers;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.tags.CommonBlockTags;
+import cc.cassian.asphodel.tags.CommonItemTags;
 import cc.cassian.clickthrough.ClickThrough;
-import cc.cassian.clickthrough.Platform;
-//? if <1.21.11 {
-/*import cc.cassian.clickthrough.compat.FastItemFramesCompat;
-*///?}
 import cc.cassian.clickthrough.compat.FastItemFramesCompat;
 import cc.cassian.clickthrough.config.ModLists;
-//? if fabric && >1.21 {
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-//?} else if fabric && <1.21 {
-/*import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags;
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
-*///?} else if neoforge {
-/*import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.neoforged.neoforge.common.Tags;
-*///?}
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.client.Minecraft;
@@ -59,17 +48,7 @@ public class ModHelpers {
 
     public static boolean isTaggedAsContainer(BlockState state) {
         var stack = state.getBlock().asItem().getDefaultInstance();
-        //? if fabric {
-        return state.is(ConventionalBlockTags.CHESTS) || state.is(BlockTags.GUARDED_BY_PIGLINS) || stack.is(ConventionalItemTags.CHESTS)
-                //? if >1.21 {
-                || state.is(ConventionalBlockTags.BARRELS)  || stack.is(ConventionalItemTags.BARRELS)
-                //?}
-                ;
-        //?} else {
-        /*return state.is(Tags.Blocks.CHESTS) || state.is(Tags.Blocks.BARRELS)
-                || stack.is(Tags.Items.CHESTS)  || stack.is(Tags.Items.BARRELS)
-                || state.is(BlockTags.GUARDED_BY_PIGLINS);
-        *///?}
+        return state.is(CommonBlockTags.CHESTS) || state.is(BlockTags.GUARDED_BY_PIGLINS) || stack.is(CommonItemTags.CHESTS) || state.is(CommonBlockTags.BARRELS)  || stack.is(CommonItemTags.BARRELS);
     }
 
     public static boolean isClickableBlockAt(BlockPos pos, ClientLevel world) {
@@ -139,7 +118,6 @@ public class ModHelpers {
     }
 
     public static Vec3i getOpposite(Direction direction) {
-        return direction.getOpposite().getUnitVec3i()
-        ;
+        return direction.getOpposite().getUnitVec3i();
     }
 }

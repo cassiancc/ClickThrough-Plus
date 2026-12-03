@@ -34,13 +34,6 @@ public final class ClickthroughNeoForge {
     }
 
     @SubscribeEvent
-    public static void registerKeybinds(RegisterKeyMappingsEvent event) {
-        //? if >1.21.8
-        /^event.registerCategory(ClickThrough.CATEGORY);^/
-        event.register(onoff);
-    }
-
-    @SubscribeEvent
     public static void clientTick(ClientTickEvent.Pre event) {
         ModHelpers.handleKeybind(null);
     }

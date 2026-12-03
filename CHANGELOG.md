@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [3.6.5]
+
+### Added
+- Re-added support for clicking through Fast Item Frames.
+
 ## [3.6.2]
 
 ### Changed
